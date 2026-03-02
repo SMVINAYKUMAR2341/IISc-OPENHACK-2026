@@ -1,0 +1,20 @@
+PLACE YOUR CCPA STATUTE PDF HERE
+=================================
+
+This directory expects a file named:
+
+    ccpa_statute.pdf
+
+This file should be the California Consumer Privacy Act of 2018 PDF
+(effective 01/01/2025).
+
+The file is loaded ONCE at startup by backend/ccpa_parser.py and cached
+in memory. The first 6,000 characters are injected into every LLM call
+as the authoritative legal context.
+
+Steps:
+1. Obtain ccpa_statute.pdf (e.g. from https://leginfo.legislature.ca.gov/)
+2. Copy it to this directory: backend/ccpa_statute.pdf
+3. Build and run the Docker container
+
+Without this file, the server will fail to start.
